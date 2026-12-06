@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seven Kingdoms: Ambition — Enhanced Edition</title>
+  <meta name="description" content="Seven Kingdoms: Ambition is a free, open-source enhanced version of Seven Kingdoms: Ancient Adversaries with 60 FPS graphics, rally points, unlimited production queues and more. Multiplayer-compatible with 7KAA.">
+  <script>document.documentElement.className = 'js';</script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+  <a class="nav-logo" href="index.html">
+    <span class="line1">Seven Kingdoms</span>
+    <span class="line3">Ambition</span>
+  </a>
+  <ul class="nav-links"><li><a href="index.html" class="active">Home</a></li><li><a href="features.html">Features</a></li><li><a href="download.html">Download</a></li><li><a href="news.html">News</a></li><li><a href="community.html">Community</a></li><li><a href="build.html">Build</a></li></ul>
+  <div class="nav-buttons">
+    <a class="cta-nav" href="download.html">Download</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  </div>
+  <div class="nav-dropdown" id="navDropdown"><a href="index.html" class="active">Home</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="news.html">News</a><a href="community.html">Community</a><a href="build.html">Build</a></div>
+</nav>
+
+<main>
+  <header class="page-header reveal">
+    <p class="page-eyebrow">Enhanced Edition · Community Fork</p>
+    <h1>Seven Kingdoms: Ambition</h1>
+    <p class="lead">An updated and enhanced version of Seven Kingdoms: Ancient Adversaries — smoother, clearer and easier to command, while staying multiplayer-compatible with 7KAA.</p>
+    <div class="btn-row"><a class="btn-gold" href="https://sourceforge.net/projects/seven-kingdoms-ambition/files/latest/download" rel="noopener">⬇ Download latest</a><a class="btn-outline" href="https://discord.gg/xJs99xK38G" target="_blank" rel="noopener">Join the Discord ↗</a></div>
+    <div class="section-rule"><div class="dot"></div></div>
+  </header>
+  <div class="facts reveal">
+    <div class="fact"><b>Free</b><span>Open source · GPLv2</span></div>
+    <div class="fact"><b>60 FPS</b><span>Smooth graphics</span></div>
+    <div class="fact"><b>7KAA</b><span>Multiplayer-compatible</span></div>
+    <div class="fact"><b>4 platforms</b><span>Win · Linux · Mac · BSD</span></div>
+  </div>
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">⚔️</div><h2>What is Ambition?</h2></div>
+    <div class="card-body"><p>Seven Kingdoms is a real-time game of epic strategy and empire building featuring economy management, warfare, and intrigue. <strong>Ambition</strong> is a fork of the 7kfans release of <em>Seven Kingdoms: Ancient Adversaries</em> with numerous fixes and improvements.</p><p>Begin with a single modest village and an entire world to conquer — by force of arms, guile, persuasion, or whatever means you choose. Wage open warfare or forge alliances, send spies to infiltrate your rivals, mine ore and build trade routes, research new technology, or turn to the mystic arts and summon the aid of the gods.</p></div>
+  </div>
+  <div class="info-banner reveal"><strong>Note:</strong> Ambition is a separate project from the main 7KAA game. It builds on the same foundation and credits Enlight Software and the 7kfans team, but is developed and maintained independently on SourceForge.</div>
+  <div class="section-title reveal"><h2>What's New Compared to 7KAA</h2><p>A selection of highlights — see the Features page for the complete list.</p></div>
+  <div class="grid-2">
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">🎞️</div><h3>Smoother &amp; More Polished</h3></div>
+    <div class="card-body"><ul class="feature-list"><li>60 FPS with animated towns, buildings, weather, water and terrain</li><li>CPU usage reduced by up to 8× in some cases</li><li>Improved water rendering</li><li>Fixed scrolling to the right and down across the map</li></ul></div>
+  </div>
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">👁️</div><h3>A Clearer Battlefield</h3></div>
+    <div class="card-body"><ul class="feature-list"><li>Wider health bars, coloured outlines for friend vs. foe</li><li>Health bars on damaged buildings, generals and kings</li><li>Leadership and command-range indicators</li><li>War machine types and levels shown inside forts</li></ul></div>
+  </div>
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">🏛️</div><h3>Smarter Kingdom Management</h3></div>
+    <div class="card-body"><ul class="feature-list"><li>Unlimited production queues</li><li>Caravan cloning and automatic replacement</li><li>Building placement guides</li><li>Send all harbour ships sailing at once</li></ul></div>
+  </div>
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">🚩</div><h3>Better Military Control</h3></div>
+    <div class="card-body"><ul class="feature-list"><li>Rally points for units leaving towns and most firms</li><li>Waypoints that attack targets or enter buildings</li><li>Waypoints survive unreachable destinations</li><li>Builders no longer get stuck without a walkable path</li></ul></div>
+  </div>
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">🗡️</div><h3>Diplomacy &amp; Espionage</h3></div>
+    <div class="card-body"><ul class="feature-list"><li>More bribery options with estimated amounts and success chances</li><li>Spy skill levels visible</li><li>More ways to buy food, give aid or offer tribute</li><li>Kingdom scores compared in the Rank Report</li></ul></div>
+  </div>
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">🎛️</div><h3>More Flexible Gameplay</h3></div>
+    <div class="card-body"><ul class="feature-list"><li>Random civilisation selection and more game speeds</li><li>Keyboard shortcuts on buttons, more key bindings</li><li>Scrollable lists, copy/paste, delete saves from the load menu</li><li>Language selection with automatic detection</li></ul></div>
+  </div>
+  </div>
+  <div class="btn-row center reveal" style="margin-top:1.8rem;"><a class="btn-outline" href="features.html">All Features</a><a class="btn-outline" href="news.html">Release News</a></div>
+  <div class="section-title reveal"><h2>Join the Community</h2><p>Questions, bug reports, ideas — all welcome.</p></div>
+  <div class="content-card reveal">
+    <div class="card-header"><div class="card-icon">💬</div><h2>Community &amp; Support</h2></div>
+    <div class="card-body"><p>Ambition has its own Discord server, forum and bug tracker. Join in to get help, report problems, find opponents, or contribute to development.</p><div class="btn-row"><a class="btn-gold" href="https://discord.gg/xJs99xK38G" target="_blank" rel="noopener">Discord ↗</a><a class="btn-outline" href="community.html">All Community Links</a></div></div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-links"><a href="index.html">Home</a><a href="features.html">Features</a><a href="download.html">Download</a><a href="news.html">News</a><a href="community.html">Community</a><a href="build.html">Build</a><a href="https://sourceforge.net/projects/seven-kingdoms-ambition/" target="_blank" rel="noopener">SourceForge</a><a href="https://discord.gg/xJs99xK38G" target="_blank" rel="noopener">Discord</a></div>
+  <p>Seven Kingdoms: Ambition is an independent community fork of Seven Kingdoms Ancient Adversaries. Seven Kingdoms Ancient Adversaries (c) Enlight Software and (c) contributors of the 7kfans Project, licensed under the GPL. Seven Kingdoms is a trademark of Enlight Software and used by permission by the 7kfans Project website and published releases. Use of the trademark is not granted to any other open source project.</p>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
