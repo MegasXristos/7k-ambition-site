@@ -1,0 +1,129 @@
+[
+ {
+  "version": "v3.2.14",
+  "date": "2026-10-13",
+  "title": "Random civilisation, building hover highlight and mass ship launch",
+  "summary": "You can now pick a random civilisation at the start of the game, plus more UI and quality-of-life improvements.",
+  "changes": [
+   "Added a random civilisation selection button (the question mark) to the game setup screen.",
+   "Added yellow highlighting to buildings when hovering over them, the same as with units.",
+   "Put all ships inside a harbour to sea at once by holding Ctrl when clicking the Sail button (or using the hotkey).",
+   "Unit loyalty target changes are shown instantly instead of after up to a month.",
+   "The build marker now points to the middle when placing new buildings and towns, instead of the top-left tile."
+  ]
+ },
+ {
+  "version": "v3.2.13",
+  "date": "2026-09-13",
+  "title": "The game now tells you why it crashed",
+  "summary": "Crash messages instead of silently disappearing, plus a bunch of fixes and minor improvements.",
+  "changes": [
+   "Show a message when the game crashes instead of just disappearing, to aid bug reports. If you get one, please take a screenshot and report it.",
+   "Caravans with no stops are now counted as idle, so they get retired or re-used. Idle caravans show a message in place of the clone button and an asterisk on the Trade Report.",
+   "Fixed diagonal lines (unit paths, waypoints, rally points, building links) looking stretched compared to orthogonal lines.",
+   "Fixed accepting a friendly treaty overriding a declaration of war.",
+   "Fixed corrupted text in the Russian translation (feedback accept button, auto-tax and auto-grant help).",
+   "All user options (Report Backgrounds, News Display, Unit Identity Display, Unit Path Display) are preserved when loading a save or starting a scenario.",
+   "Fixed ship washes appearing only when hovering over ships; they are now drawn at constant FPS, independent of game speed, and hidden for stopped ships.",
+   "Fixed disabled bi-directional links looking jerky at certain angles; building link icons are drawn at constant FPS.",
+   "Avoid issues from loading newer, incompatible save files saved by future versions.",
+   "Made development slightly easier."
+  ]
+ },
+ {
+  "version": "v3.2.12",
+  "date": "2026-09-01",
+  "title": "Go as fast as you like",
+  "summary": "Access to many more game speeds, and the Inn mis-hire issue should now be stamped out. Selected changes:",
+  "changes": [
+   "Added access to speeds 9 and 10 using the 9 and 0 keys. Unlimited speed moved to \\, and pause is still Space.",
+   "Added cycling through all speeds 1–10,922.3 using the - and = keys.",
+   "Added a \"too close\" message to Inns that are too close to other Inns and so have fewer guests.",
+   "Show the number of units a leader is leading in the leadership status; clicking it jumps to the leader.",
+   "Fixed a crash when selecting certain Mayan towns and Norman and Greek units.",
+   "Fixed the Inn guest selection changing when a guest leaves, and the Inn hire button being disabled or re-enabled incorrectly.",
+   "Building information is drawn above link lines and buttons.",
+   "Fixed Phoenix not revealing the leadership status of units.",
+   "Fixed the nearest-Market calculation, which sometimes hired a Caravan from a further away Market.",
+   "Sortied units are only selected if the Fort is still selected, preventing orders to the wrong units in multiplayer.",
+   "Town names are now randomised from the full list instead of always starting with the same ones.",
+   "Updated the PDF manual."
+  ]
+ },
+ {
+  "version": "v3.2.11",
+  "date": "2026-08-24",
+  "title": "Translation update and locale selection",
+  "summary": "Mainly a translation update, with a few other fixes and improvements. The new locale selection screen paves the way for an extended Settings screen.",
+  "changes": [
+   "Added a locale selection screen for switching languages.",
+   "Added a Latin translation (thanks to Júlia Rosell Saldaña); updated the Catalan translation.",
+   "Updated the German translation (thanks to Einheit-101) and improved the Russian translation.",
+   "Fixed the Russian translation being garbled on Windows, and Catalan not working outside Spain.",
+   "Added feedback sounds for the Clone Caravan and Hire Caravan buttons.",
+   "Fixed \"Building Complete\" and other sounds being inaudible when far from the screen location.",
+   "Fixed the Start and Return buttons not animating on the Mode Selection screen.",
+   "Fixed scrollbar thumbs overlapping the scroll buttons.",
+   "Fixed the What's New screen not being translated, its heading and the Feedback link getting cut off, and made its spacing less cramped."
+  ]
+ },
+ {
+  "version": "v3.2.10",
+  "date": "2026-06-12",
+  "title": "Characters in contributor names",
+  "summary": "A quick fix for the rendering of characters in the name of the latest contributor.",
+  "changes": [
+   "Fixed the display of non-standard characters on Windows (especially on the What's New screen).",
+   "Translated War Machine names are used on War Factory information panels.",
+   "Translated Greater Being names are used on Seat of Power information panels."
+  ]
+ },
+ {
+  "version": "v3.2.9",
+  "date": "2026-06-05",
+  "title": "Catalan translation",
+  "summary": "A while since the last release — a lot is still in progress, but the new translation work seemed worth getting out sooner.",
+  "changes": [
+   "Added a Catalan translation (thanks to Júlia Rosell Saldaña).",
+   "War Machine identifiers (type and level) are translated in lists.",
+   "Music now plays on the tutorial and scenario selection screens.",
+   "Music is paused in the multiplayer game lobby."
+  ]
+ },
+ {
+  "version": "v3.2.8",
+  "date": "2025-12-16",
+  "title": "A Christmas release: expanded German translation",
+  "summary": "Another translation update plus a bunch of other fixes and tweaks.",
+  "changes": [
+   "Greatly expanded and improved the German translation (thanks to Einheit-101).",
+   "Added scrolling (mouse wheel, touchpad, arrow, Home/End, Page Up/Down keys) to the tutorial selection list.",
+   "Fixed builders sometimes going to rally points instead of the building they were requested for. For now, builders always ignore rally points.",
+   "Fixed a crash when hovering over the caravan list of the Trade Report with no caravans.",
+   "Fixed replay desyncs caused by caravan and trade ship stop settings, deleting trade stops, copying trade routes and automatic caravan replacement.",
+   "Non-English tutorial descriptions are no longer cut off: added a scroll bar and buttons.",
+   "Fixed config.txt settings not taking effect when only a 7kaa config.txt existed.",
+   "Added button help text to the Egyptian, Mughal and Zulu Greater Being spell buttons.",
+   "Fixed the Encyclopaedia slideshow showing a blank image until the mouse moved; music now plays in the encyclopaedia.",
+   "Fixed grammar in the \"Desperate Bowmen\" scenario description and the wrong targeting type for the Mughal Greater Being in the manual.",
+   "Default Help setting changed from Full to Brief for new installations, to avoid overwhelming new players.",
+   "The Greater Being is automatically selected when invoked at a Seat of Power."
+  ]
+ },
+ {
+  "version": "v3.2.7",
+  "date": "2025-10-24",
+  "title": "Dutch translation and more",
+  "summary": "We have a Dutch translation from the great Jan, and some fixes and tweaks.",
+  "changes": [
+   "Automatically detect the language on Windows.",
+   "Added a Dutch translation (thanks to Jan Miedema).",
+   "Show the average target resistance of independent towns on the information panel when you have workers, and fixed it being shown incorrectly.",
+   "Fixed Harbour interface buttons overlapping the production progress bar and the production count being misplaced.",
+   "Fixed mines built outside natural resources showing \"null\" on their information panels.",
+   "Fixed replays (R key) not playing because NONAME.RPL was saved to the wrong place; replays now pause at the end instead of exiting to the menu.",
+   "The building guide now follows the Help setting: hidden at None, grid lines at Brief, highlighting and grid lines at Detailed.",
+   "The Harbour ship count now includes the ship currently being built."
+  ]
+ }
+]
