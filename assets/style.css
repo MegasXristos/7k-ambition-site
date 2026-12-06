@@ -107,3 +107,6 @@ footer p { font-size: 0.85rem; color: var(--gold-dim); font-style: italic; max-w
 
 @media (max-width: 760px) { .facts { grid-template-columns: repeat(2, 1fr); } .grid-2 { grid-template-columns: 1fr; } .spec-table th { width: 40%; } }
 @media (max-width: 600px) { main { padding: 7rem 1.2rem 4rem; } .card-header, .card-body { padding-left: 1.2rem; padding-right: 1.2rem; } }
+.news-item details { border-top: 0; margin-top: 0.2rem; }
+.news-item details ul { margin: 0.4rem 0 1rem; }
+.news-item details summary { padding: 0.4rem 0; font-size: 0.7rem; }
