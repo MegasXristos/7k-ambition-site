@@ -1,5 +1,25 @@
 [
  {
+  "version": "v3.2.15",
+  "date": "2026-12-07",
+  "title": "",
+  "summary": "You can now type as much as you like without losing the history in the multiplayer lobby chat! Also a few other fixes, improvements, and QoL updates.",
+  "changes": [
+   "Multiplayer lobby chat history is now scrollable, keeping all message history since joining.",
+   "Show player status changes (joined, left, ready, etc.) messages in the multiplayer lobby chat.",
+   "Multiplayer lobby chat history is now sent to players joining the game.",
+   "Multiplayer lobby chat messages now show the time they were sent. (Only from Ambition clients—connected 7kaa clients will not send times.)",
+   "Fixed Ships moving up to but not entering Harbours when given a waypoint on top of a Harbour.",
+   "Show the correct error message about the config.txt file settings, instead of a version mismatch, when the version matches but there are no config.txt settings changes.",
+   "Fixed the multiplayer default civilisation always being Maya. It will now default to your last-used civilisation, the same way that singleplayer does.",
+   "Fixed the printing of the path separator (/ instead of \\) in the path of the config file in the version mismatch message on Windows.",
+   "Minor fixes to Russian translation.",
+   "Changed the default waypoint type to no-action, unless you are clicking onto a building. This avoids the issue of setting waypoints or rally points onto an empty area, but then the result changing if a building is built there later.",
+   "Allow typing longer chat messages (up to 1023) in the multiplayer lobby.",
+   "Show a more understandable message when joining a multiplayer game with different config.txt settings, including the location of the file to change."
+  ]
+ },
+ {
   "version": "v3.2.14",
   "date": "2026-10-13",
   "title": "Random civilisation, building hover highlight and mass ship launch",
