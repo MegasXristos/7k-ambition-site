@@ -110,3 +110,10 @@ footer p { font-size: 0.85rem; color: var(--gold-dim); font-style: italic; max-w
 .news-item details { border-top: 0; margin-top: 0.2rem; }
 .news-item details ul { margin: 0.4rem 0 1rem; }
 .news-item details summary { padding: 0.4rem 0; font-size: 0.7rem; }
+
+.latest-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; border: 1px solid var(--gold-dim); background: linear-gradient(135deg, rgba(201,168,76,0.10) 0%, rgba(201,168,76,0.03) 100%); padding: 1rem 1.4rem; margin-bottom: 1.5rem; }
+.latest-box .latest-label { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-dim); }
+.latest-box .latest-ver { font-size: 1.3rem; color: var(--gold-light); margin: 0.1rem 0; }
+.latest-box .latest-ver span { font-size: 0.85rem; color: var(--parchment-dim); margin-left: 0.6rem; }
+.latest-box p { margin: 0; font-size: 0.9rem; color: var(--parchment-dim); }
+.latest-box .btn-row { margin: 0; }

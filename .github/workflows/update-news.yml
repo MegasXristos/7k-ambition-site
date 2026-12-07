@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Read #announcements and rebuild the news page
+      - name: "Read #announcements and rebuild the news page"
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
         run: python3 tools/update_news.py
@@ -24,7 +24,7 @@ jobs:
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/releases.json news.html
+            git add data/releases.json news.html index.html
             git commit -m "Update release news from Discord"
             git push
           fi

@@ -25,6 +25,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data', 'releases.json')
 PAGE = os.path.join(ROOT, 'news.html')
 START, END = '<!-- NEWS:START -->', '<!-- NEWS:END -->'
+INDEX = os.path.join(ROOT, 'index.html')
+L_START, L_END = '<!-- LATEST:START -->', '<!-- LATEST:END -->'
 
 HEAD = re.compile(r'^[\W_]*(?:some of the )?changes in (v?\d+(?:\.\d+)+)\b.*$', re.I | re.M)
 URL_ONLY = re.compile(r'^\s*<?https?://\S+>?\s*$')
@@ -95,6 +97,31 @@ def render(releases):
     return '\n'.join(out)
 
 
+def render_latest(releases):
+    r = sorted(releases, key=lambda r: (r['date'], version_key(r)), reverse=True)[0]
+    title = f" — {html.escape(r['title'])}" if r.get('title') else ''
+    summary = f"<p>{html.escape(r['summary'])}</p>" if r.get('summary') else ''
+    return (
+        '  <div class="latest-box reveal"><div>'
+        '<div class="latest-label">Latest release</div>'
+        f'<div class="latest-ver">{html.escape(r["version"])}{title}<span>{html.escape(r["date"])}</span></div>'
+        f'{summary}</div>'
+        '<div class="btn-row"><a class="btn-gold" href="news.html">What\'s new</a></div></div>')
+
+
+def update_latest(releases):
+    with open(INDEX, encoding='utf-8') as f:
+        page = f.read()
+    a, b = page.find(L_START), page.find(L_END)
+    if a < 0 or b < 0:
+        return False                       # start page has no markers: skip
+    new = page[:a + len(L_START)] + '\n' + render_latest(releases) + '\n  ' + page[b:]
+    if new != page:
+        with open(INDEX, 'w', encoding='utf-8') as f:
+            f.write(new)
+    return new != page
+
+
 def update_page(releases):
     with open(PAGE, encoding='utf-8') as f:
         page = f.read()
@@ -130,6 +157,7 @@ def main():
         json.dump(sorted(releases, key=lambda r: (r['date'], version_key(r)), reverse=True), f, indent=1, ensure_ascii=False)
         f.write('\n')
     changed = update_page(releases)
+    changed = update_latest(releases) or changed
     print(f'{len(messages)} messages read, {len(found)} release posts found, '
           f'{len(new)} new ({", ".join(r["version"] for r in new) or "none"}); page changed: {changed}')
 
