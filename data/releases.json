@@ -1,5 +1,14 @@
 [
  {
+  "version": "v3.2.16",
+  "date": "2026-12-09",
+  "title": "",
+  "summary": "Putting out a hotfix to fix the multiplayer load crash. And we can now link the new website!",
+  "changes": [
+   "Fixed a crash when loading multiplayer games."
+  ]
+ },
+ {
   "version": "v3.2.15",
   "date": "2026-12-07",
   "title": "",
