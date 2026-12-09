@@ -45,6 +45,61 @@
     <div class="card-body"><p>Seven Kingdoms is a real-time game of epic strategy and empire building featuring economy management, warfare, and intrigue. <strong>Ambition</strong> is a fork of the 7kfans release of <em>Seven Kingdoms: Ancient Adversaries</em> with numerous fixes and improvements.</p><p>Begin with a single modest village and an entire world to conquer — by force of arms, guile, persuasion, or whatever means you choose. Wage open warfare or forge alliances, send spies to infiltrate your rivals, mine ore and build trade routes, research new technology, or turn to the mystic arts and summon the aid of the gods.</p></div>
   </div>
   <div class="info-banner reveal"><strong>Note:</strong> Ambition is a separate project from the main 7KAA game. It builds on the same foundation and credits Enlight Software and the 7kfans team, but is developed and maintained independently on SourceForge.</div>
+    <!-- GALLERY:START -->
+  <section class="gallery reveal" id="screenshots">
+    <div class="section-title"><h2>Chronicles of War</h2><p>Moments from the game. Scroll sideways, click to enlarge.</p></div>
+    <div class="gal-strip" id="galStrip" tabindex="0" aria-label="Screenshot gallery">
+      <button class="gal-shot" data-i="0"><img src="images/screenshots/land-thumb.jpg" alt="Large land battle between two armies" loading="lazy"><span>Large-scale battles<small>Hundreds of units clash at once, with generals, spies and war machines in the same fight. The enhanced edition keeps it smooth at 60 FPS.</small></span></button>
+      <button class="gal-shot" data-i="1"><img src="images/screenshots/ships1-thumb.jpg" alt="A fleet of galleons at sea" loading="lazy"><span>Naval combat<small>Fleets of galleons face off on the open sea. Select a whole fleet and command it as one.</small></span></button>
+      <button class="gal-shot" data-i="2"><img src="images/screenshots/pause-thumb.jpg" alt="Paused game with diplomacy messages" loading="lazy"><span>Diplomacy and strategy<small>Pause the game to plan your next move while neighbouring kingdoms propose alliances and treaties. Diplomacy matters as much as the sword.</small></span></button>
+      <button class="gal-shot" data-i="3"><img src="images/screenshots/ships2-thumb.jpg" alt="Fleets with firing cannons in the rain" loading="lazy"><span>Fleets at war<small>Cannons fire through the rain as opposing fleets close in on each other.</small></span></button>
+    </div>
+    <div class="gal-nav"><button id="galPrev" aria-label="Scroll left">&larr; Previous</button><button id="galNext" aria-label="Scroll right">Next &rarr;</button></div>
+  </section>
+  <div class="gal-lb" id="galLb" role="dialog" aria-modal="true" aria-label="Screenshot">
+    <button class="gal-x" id="galX" aria-label="Close">&times;</button>
+    <button class="gal-l" id="galL" aria-label="Previous">&lsaquo;</button>
+    <figure><img id="galBig" alt=""><figcaption id="galCap"></figcaption></figure>
+    <button class="gal-r" id="galR" aria-label="Next">&rsaquo;</button>
+  </div>
+  <style>
+  .gallery{margin:2.5rem 0}
+  .gal-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;scrollbar-color:var(--gold) #15182b}
+  .gal-shot{flex:0 0 min(78%,420px);min-width:0;scroll-snap-align:start;margin:0;padding:0;border:1px solid rgba(201,168,76,.35);background:#101326;cursor:zoom-in;text-align:left;color:inherit;font:inherit}
+  .gal-shot:hover{border-color:var(--gold)}
+  .gal-shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+  .gal-shot span{display:block;padding:.7rem .9rem .9rem;font-size:.9rem;letter-spacing:.06em;color:var(--gold)}
+  .gal-shot small{display:block;margin-top:.4rem;font-size:.8rem;letter-spacing:0;line-height:1.5;color:var(--parchment-dim)}
+  .gal-nav{display:flex;justify-content:center;gap:10px;margin-top:.6rem}
+  .gal-nav button{background:transparent;border:1px solid rgba(201,168,76,.35);color:var(--gold);padding:.45rem 1rem;font:inherit;cursor:pointer}
+  .gal-nav button:hover{border-color:var(--gold)}
+  .gal-lb{position:fixed;inset:0;background:rgba(4,5,12,.94);display:none;align-items:center;justify-content:center;z-index:200;padding:1rem}
+  .gal-lb.open{display:flex}
+  .gal-lb figure{margin:0;max-width:min(94vw,1000px);text-align:center}
+  .gal-lb img{max-width:100%;max-height:78vh;border:1px solid rgba(201,168,76,.35)}
+  .gal-lb figcaption{margin-top:.7rem;color:var(--gold);letter-spacing:.06em}
+  .gal-lb figcaption small{display:block;margin-top:.3rem;font-size:.85rem;letter-spacing:0;color:var(--parchment-dim)}
+  .gal-lb button{position:absolute;background:rgba(10,12,26,.8);border:1px solid rgba(201,168,76,.35);color:var(--gold);font:inherit;font-size:1.4rem;width:46px;height:46px;cursor:pointer}
+  .gal-x{top:14px;right:14px}.gal-l{left:14px;top:50%}.gal-r{right:14px;top:50%}
+  </style>
+  <script>
+  (function(){
+    var shots=[["images/screenshots/land.jpg","Large-scale battles","Hundreds of units clash at once, with generals, spies and war machines in the same fight. The enhanced edition keeps it smooth at 60 FPS."],["images/screenshots/ships1.jpg","Naval combat","Fleets of galleons face off on the open sea. Select a whole fleet and command it as one."],["images/screenshots/pause.jpg","Diplomacy and strategy","Pause the game to plan your next move while neighbouring kingdoms propose alliances and treaties. Diplomacy matters as much as the sword."],["images/screenshots/ships2.jpg","Fleets at war","Cannons fire through the rain as opposing fleets close in on each other."]];
+    var cur=0,lb=document.getElementById('galLb'),big=document.getElementById('galBig'),cap=document.getElementById('galCap'),strip=document.getElementById('galStrip');
+    document.body.appendChild(lb);function show(i){cur=(i+shots.length)%shots.length;big.src=shots[cur][0];big.alt=shots[cur][1];cap.textContent=shots[cur][1]+"  ("+(cur+1)+" / "+shots.length+")";var d=document.createElement('small');d.textContent=shots[cur][2];cap.appendChild(d);}
+    function openLb(i){show(i);lb.classList.add('open');}
+    function closeLb(){lb.classList.remove('open');}
+    Array.prototype.forEach.call(document.querySelectorAll('.gal-shot'),function(b){b.addEventListener('click',function(){openLb(+b.dataset.i);});});
+    document.getElementById('galX').onclick=closeLb;
+    document.getElementById('galL').onclick=function(){show(cur-1);};
+    document.getElementById('galR').onclick=function(){show(cur+1);};
+    lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+    document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+    document.getElementById('galPrev').onclick=function(){strip.scrollBy({left:-440,behavior:'smooth'});};
+    document.getElementById('galNext').onclick=function(){strip.scrollBy({left:440,behavior:'smooth'});};
+  })();
+  </script>
+  <!-- GALLERY:END -->
   <div class="section-title reveal"><h2>What's New Compared to 7KAA</h2><p>A selection of highlights — see the Features page for the complete list.</p></div>
   <div class="grid-2">
   <div class="content-card reveal">
