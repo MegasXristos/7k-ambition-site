@@ -42,3 +42,18 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('click', function () { dropdown.classList.remove('open'); hamburger.setAttribute('aria-expanded', 'false'); });
   }
 });
+
+(function () {
+  var b = document.createElement('button');
+  b.className = 'to-top';
+  b.type = 'button';
+  b.setAttribute('aria-label', 'Back to top');
+  b.innerHTML = '&uarr;';
+  document.body.appendChild(b);
+  window.addEventListener('scroll', function () {
+    b.classList.toggle('show', window.scrollY > 600);
+  });
+  b.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
