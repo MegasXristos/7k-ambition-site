@@ -151,3 +151,4 @@ footer p { font-size: 0.85rem; color: var(--gold-dim); font-style: italic; max-w
 .nav-logo-text{display:flex;flex-direction:column}
 .nav-logo-img{width:40px;height:40px;display:block;border-radius:8px}
 .nav-logo-text .line1{white-space:nowrap;font-weight:800;font-size:1.1rem;letter-spacing:.1em;background:linear-gradient(180deg,#fff1b8 0%,#f0c24b 45%,#b8861b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 6px rgba(240,194,75,.35))}
+.nav-logo-text .line1{display:inline-block;line-height:1.5;padding-bottom:.3em;margin-bottom:-.3em}
