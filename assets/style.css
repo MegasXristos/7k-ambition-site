@@ -139,7 +139,7 @@ footer p { font-size: 0.85rem; color: var(--gold-dim); font-style: italic; max-w
 .to-top:hover { background: var(--gold); color: #0a0c1a; }
 .team-intro{text-align:center;max-width:640px;margin:0 auto 1.5rem}
 .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;max-width:720px;margin:0 auto 2rem}
-.team-card{background:#0a0c1a;border:1px solid var(--gold);padding:1.2rem 1.4rem;text-align:center}
+.team-card{background:#0a0c1a;border:1px solid var(--gold);padding:1.5rem 1.4rem;text-align:center}
 .team-card h3{margin:0 0 .3rem;color:var(--gold)}
 .team-role{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin:0 0 .7rem}
 .team-credits{max-width:720px;margin:0 auto 2rem;text-align:center}
