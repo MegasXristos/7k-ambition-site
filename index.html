@@ -20,6 +20,48 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+  <!-- INTRO:START -->
+<div id="intro" role="dialog" aria-label="Seven Kingdoms: Ambition">
+  <div class="bg b1" style="background-image:url(images/land-crop.jpg)"></div>
+  <div class="bg b2" style="background-image:url(images/ships1-crop.jpg)"></div>
+  <div class="vignette"></div>
+  <div class="box">
+    <img class="logo" src="favicon-192.png" alt="7K:A">
+    <p class="eyebrow">A Free Community Project</p>
+    <span class="t1">Seven Kingdoms:</span>
+    <span class="t2">Ambition</span>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <p class="sub">Open-source and packed with new features.<br>Multiplayer-compatible with 7KAA.</p>
+    <button class="enter" id="introEnter" type="button">Enter</button>
+    <button class="skip" id="introSkip" type="button">Skip intro</button>
+    <div class="bar"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var el=document.getElementById('intro'),timer=null,closing=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function seen(){try{return sessionStorage.getItem('introSeen')==='1'}catch(e){return false}}
+  function mark(){try{sessionStorage.setItem('introSeen','1')}catch(e){}}
+  function close(){
+    if(closing)return;closing=true;clearTimeout(timer);mark();
+    el.classList.add('out');document.body.classList.remove('intro-open');
+    setTimeout(function(){el.style.display='none'},reduce?0:950);
+  }
+  function open(force){
+    if(!force&&seen()){el.style.display='none';return}
+    closing=false;el.style.display='flex';el.classList.remove('out','run');
+    void el.offsetWidth;document.body.classList.add('intro-open');
+    if(!reduce){el.classList.add('run');timer=setTimeout(close,8000)}
+    document.getElementById('introEnter').focus({preventScroll:true});
+  }
+  document.getElementById('introEnter').addEventListener('click',close);
+  document.getElementById('introSkip').addEventListener('click',close);
+  document.addEventListener('keydown',function(e){if(el.style.display!=='none'&&!closing&&(e.key==='Escape'||e.key===' '))close()});
+  open(false);
+})();
+</script>
+<!-- INTRO:END -->
 <canvas id="stars-canvas"></canvas>
 <nav>
 <a class="nav-logo" href="index.html"><img class="nav-logo-img" src="favicon-192.png" alt="7K:A" width="40" height="40"><span class="nav-logo-text"><span class="line1">Seven Kingdoms: Ambition</span></span></a>
