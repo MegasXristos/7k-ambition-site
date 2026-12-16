@@ -58,7 +58,7 @@
   document.getElementById('introEnter').addEventListener('click',close);
   document.getElementById('introSkip').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(el.style.display!=='none'&&!closing&&(e.key==='Escape'||e.key===' '))close()});
-  open(false);
+  open(/[?&]intro(=|&|$)/.test(location.search));
 })();
 </script>
 <!-- INTRO:END -->
