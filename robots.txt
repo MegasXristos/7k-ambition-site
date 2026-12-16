@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /discord
+Disallow: /feedback
+Disallow: /code
+Disallow: /support
+Disallow: /tickets
+
+Sitemap: https://7k-ambition.com/sitemap.xml
