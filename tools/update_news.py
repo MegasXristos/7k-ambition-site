@@ -106,7 +106,7 @@ def render_latest(releases):
         '<div class="latest-label">Latest release</div>'
         f'<div class="latest-ver">{html.escape(r["version"])}{title}<span>{html.escape(r["date"])}</span></div>'
         f'{summary}</div>'
-        '<div class="btn-row"><a class="btn-gold" href="news.html">What\'s new</a></div></div>')
+        '<div class="btn-row"><a class="btn-gold" href="/news">What\'s new</a></div></div>')
 
 
 def update_latest(releases):
