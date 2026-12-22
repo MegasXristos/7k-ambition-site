@@ -24,6 +24,7 @@
     .games div > span:last-child { color: var(--parchment-dim); }
     .games .g-name { display: flex; align-items: center; gap: 0.7rem; }
     .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px 2px rgba(74,222,128,0.55); flex-shrink: 0; animation: livepulse 2s ease-in-out infinite; }
+    .live-dot.playing { background: #60a5fa; box-shadow: 0 0 6px 2px rgba(96,165,250,0.55); }
     @keyframes livepulse { 0%, 100% { box-shadow: 0 0 5px 1px rgba(74,222,128,0.45); } 50% { box-shadow: 0 0 10px 4px rgba(74,222,128,0.8); } }
     @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
     .demo-note { font-size: 0.78rem; color: var(--gold-dim); text-align: center; margin-top: 1rem; font-style: italic; }
@@ -74,9 +75,9 @@
   </div>
 
   <div class="content-card play-box reveal">
-<div class="card-header" style="display:block;text-align:center;"><h3 style="padding:1rem 1.5rem 0;color:var(--gold);font-size:1rem;text-align:center;">Open games right now</h3></div>    <div class="card-body">
+<div class="card-header" style="display:block;text-align:center;"><h3 style="padding:1rem 1.5rem 0;color:var(--gold);font-size:1rem;text-align:center;">Games right now</h3></div>    <div class="card-body">
       <div class="games" id="pubgames" style="margin-top:0"></div>
-      <p class="demo-note" id="nogames">No open games at the moment.</p>
+      <p class="demo-note" id="nogames">No games at the moment.</p>
     </div>
   </div>
 </main>
@@ -101,9 +102,10 @@
     (list || []).forEach(function (g) {
       var row = document.createElement('div'), a = document.createElement('span'), dot = document.createElement('i'),
           nm = document.createElement('span'), b = document.createElement('span');
-      a.className = 'g-name'; dot.className = 'live-dot'; dot.title = 'Game is running';
+      a.className = 'g-name'; dot.className = 'live-dot' + (g.status === 'playing' ? ' playing' : '');
+      dot.title = g.status === 'playing' ? 'Game in progress' : 'Open game';
       nm.textContent = g.name; a.appendChild(dot); a.appendChild(nm);
-      b.textContent = (g.status === 'full' ? 'full' : 'open') + (g.password ? ' · password' : '');
+      b.textContent = (g.status === 'playing' ? 'in progress' : g.status === 'full' ? 'full' : 'open') + (g.password ? ' · password' : '');
       row.appendChild(a); row.appendChild(b); pub.appendChild(row);
     });
     var has = !!(list && list.length);
