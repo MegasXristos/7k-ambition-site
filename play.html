@@ -42,7 +42,6 @@
   </div>
   <div class="nav-dropdown" id="navDropdown"><a href="/">Home</a><a href="/features">Features</a><a href="/download">Download</a><a href="/play">Play</a><a href="/news">News</a><a href="/community">Community</a><a href="/build">Build</a></div>
 </nav>
-
 <main>
   <header class="page-header reveal">
     <p class="page-eyebrow">Multiplayer</p>
@@ -80,6 +79,14 @@
       <p class="demo-note" id="nogames">No games at the moment.</p>
     </div>
   </div>
+    <div class="content-card play-box reveal" id="recentcard" hidden>
+    <div class="card-header" style="display:block;text-align:center;"><h3 style="padding:1rem 1.5rem 0;color:var(--gold);font-size:1rem;text-align:center;">Played recently</h3></div>
+    <div class="card-body">
+      <p class="demo-note" id="recentcount" style="margin-top:0;margin-bottom:0.8rem"></p>
+      <div class="games" id="recentgames" style="margin-top:0"></div>
+      <p class="demo-note">Game names are public. No player names or IP addresses are shown.</p>
+    </div>
+  </div>
 </main>
 
 <footer>
@@ -111,12 +118,32 @@
     var has = !!(list && list.length);
     pub.hidden = !has; nog.hidden = has;
   }
+    var rec = document.getElementById('recentgames'), recCard = document.getElementById('recentcard');
+  function ago(t) {
+    var s = Math.max(0, Date.now() / 1000 - t), m = Math.floor(s / 60), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    return d >= 1 ? d + (d === 1 ? ' day ago' : ' days ago') : h >= 1 ? h + ' h ago' : m >= 1 ? m + ' min ago' : 'just now';
+  }
+  function renderRecent(list) {
+    rec.textContent = '';
+    var week = (list || []).filter(function (g) { return g.ended > Date.now() / 1000 - 7 * 86400; }).length;
+    document.getElementById('recentcount').textContent = week + ((list || []).length >= 20 ? '+' : '') + (week === 1 ? ' game' : ' games') + ' played in the last 7 days';
+    (list || []).slice(0, 10).forEach(function (g) {
+      var row = document.createElement('div'), a = document.createElement('span'), b = document.createElement('span');
+      a.className = 'g-name'; a.textContent = g.name; b.textContent = ago(g.ended);
+      row.appendChild(a); row.appendChild(b); rec.appendChild(row);
+    });
+    recCard.hidden = !(list && list.length);
+  }
+  function loadRecent() {
+    if (demo) { renderRecent([{ name: 'Friday night 1v1', ended: Date.now() / 1000 - 7200 }]); return; }
+    fetch(API + '/api/recent').then(function (r) { return r.json(); }).then(renderRecent).catch(function () { renderRecent([]); });
+  }
   function loadGames() {
     if (demo) { renderGames([{ name: 'Friday night 1v1', status: 'open' }, { name: '4 players, no rush', status: 'full', password: true }]); return; }
     fetch(API + '/api/games').then(function (r) { return r.json(); }).then(renderGames).catch(function () { renderGames([]); });
   }
-  loadGames();
-  setInterval(loadGames, 15000);
+  loadGames(); loadRecent();
+  setInterval(function () { loadGames(); loadRecent(); }, 15000);
 
   function ok(name) { form.hidden = true; done.hidden = false; who.textContent = 'Account created: ' + name; }
 
