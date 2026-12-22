@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Play online — Seven Kingdoms: Ambition</title>
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Create a free account for the Ambition multiplayer lobby of Seven Kingdoms: Ambition.">
+  <script>document.documentElement.className = 'js';</script>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .play-box { max-width: 460px; margin: 0 auto; }
+    .play-box .card-body { padding: 1.4rem 1.5rem 1.6rem; }
+    .code-input { width: 100%; font: 600 1.6rem 'Courier New', monospace; letter-spacing: 0.3em; text-align: center; text-transform: uppercase; color: var(--gold-light); background: var(--midnight); border: 1px solid rgba(201,168,76,0.4); padding: 0.7rem; margin: 0.6rem 0 1.1rem; }
+    .code-input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px rgba(201,168,76,0.25); }
+    .play-box label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--parchment-dim); }
+    .play-box button.btn-gold { width: 100%; justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
+    .play-msg { min-height: 1.4rem; margin-top: 0.8rem; font-size: 0.88rem; color: #e08a8a; text-align: center; }
+    .play-ok { text-align: center; }
+    .play-ok b { color: var(--gold); font-size: 1.15rem; }
+    .games { margin-top: 1.4rem; border: 1px solid rgba(201,168,76,0.2); }
+    .games div { display: flex; justify-content: space-between; padding: 0.55rem 0.9rem; font-size: 0.9rem; border-bottom: 1px solid rgba(201,168,76,0.1); }
+    .games div:last-child { border-bottom: 0; }
+    .games div > span:last-child { color: var(--parchment-dim); }
+    .games .g-name { display: flex; align-items: center; gap: 0.7rem; }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px 2px rgba(74,222,128,0.55); flex-shrink: 0; animation: livepulse 2s ease-in-out infinite; }
+    @keyframes livepulse { 0%, 100% { box-shadow: 0 0 5px 1px rgba(74,222,128,0.45); } 50% { box-shadow: 0 0 10px 4px rgba(74,222,128,0.8); } }
+    @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
+    .demo-note { font-size: 0.78rem; color: var(--gold-dim); text-align: center; margin-top: 1rem; font-style: italic; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<canvas id="stars-canvas"></canvas>
+<nav>
+<a class="nav-logo" href="/"><img class="nav-logo-img" src="favicon-192.png" alt="7K:A" width="40" height="40"><span class="nav-logo-text"><span class="line1">Seven Kingdoms: Ambition</span></span></a>
+  <ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/features">Features</a></li><li><a href="/download">Download</a></li><li><a href="/play">Play</a></li><li><a href="/news">News</a></li><li><a href="/community">Community</a></li><li><a href="/build">Build</a></li></ul>
+  <div class="nav-buttons">
+    <a class="cta-nav" href="/download">Download</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">&#9776;</button>
+  </div>
+  <div class="nav-dropdown" id="navDropdown"><a href="/">Home</a><a href="/features">Features</a><a href="/download">Download</a><a href="/play">Play</a><a href="/news">News</a><a href="/community">Community</a><a href="/build">Build</a></div>
+</nav>
+
+<main>
+  <header class="page-header reveal">
+    <p class="page-eyebrow">Multiplayer</p>
+    <h1>Play online</h1>
+    <p class="lead">Create a free account for the Ambition lobby. Then start the game, open multiplayer and sign in with the same name and password.</p>
+    <div class="section-rule"><div class="dot"></div></div>
+  </header>
+
+  <div class="content-card play-box reveal">
+    <div class="card-body">
+      <form id="regForm" novalidate>
+        <label for="name">Player name</label>
+        <input id="name" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="text" maxlength="24" autocomplete="username" spellcheck="false">
+        <label for="pw">Password</label>
+        <input id="pw" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="password" maxlength="64" autocomplete="new-password">
+        <label for="pw2">Repeat password</label>
+        <input id="pw2" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="password" maxlength="64" autocomplete="new-password">
+        <button class="btn-gold" type="submit">Create account</button>
+        <p class="play-msg" id="msg" role="alert"></p>
+        <p class="demo-note">3 to 24 letters, digits, _ or -. Password 8 to 64 characters. No e-mail is stored, so a lost password can't be reset.</p>
+      </form>
+
+      <div id="done" class="play-ok" hidden>
+        <p><b id="who">Account created</b></p>
+        <p>Now start the game, open multiplayer, choose the Ambition lobby and sign in with this name and password.</p>
+      </div>
+      <p class="demo-note" id="demo" hidden>Demo mode: no server connected, nothing is sent.</p>
+      <p class="demo-note" style="font-style:normal">Privacy: we store only your player name and a salted hash of your password. To connect you with other players the server processes your IP address and may keep it briefly in technical logs for troubleshooting. No e-mail address, no tracking, no ads.</p>
+    </div>
+  </div>
+
+  <div class="content-card play-box reveal">
+<div class="card-header" style="display:block;text-align:center;"><h3 style="padding:1rem 1.5rem 0;color:var(--gold);font-size:1rem;text-align:center;">Open games right now</h3></div>    <div class="card-body">
+      <div class="games" id="pubgames" style="margin-top:0"></div>
+      <p class="demo-note" id="nogames">No open games at the moment.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-links"><a href="/">Home</a><a href="/features">Features</a><a href="/download">Download</a><a href="/play">Play</a><a href="/news">News</a><a href="/community">Community</a><a href="/build">Build</a><a href="https://discord.gg/xJs99xK38G" target="_blank" rel="noopener">Discord</a></div>
+  <p>Seven Kingdoms: Ambition is an independent community fork of Seven Kingdoms Ancient Adversaries. Seven Kingdoms Ancient Adversaries (c) Enlight Software and (c) contributors of the 7kfans Project, licensed under the GPL. Seven Kingdoms: Ambition is unaffiliated with Enlight Software, and is not officially endorsed or supported by Enlight Software.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var API = 'https://lobby.7k-ambition.com';
+  var demo = new URLSearchParams(location.search).has('demo');   // ?demo shows sample data without contacting the server
+  var form = document.getElementById('regForm'), msg = document.getElementById('msg'),
+      done = document.getElementById('done'), who = document.getElementById('who'),
+      pub = document.getElementById('pubgames'), nog = document.getElementById('nogames');
+  if (demo) document.getElementById('demo').hidden = false;
+
+  function renderGames(list) {
+    pub.textContent = '';
+    (list || []).forEach(function (g) {
+      var row = document.createElement('div'), a = document.createElement('span'), dot = document.createElement('i'),
+          nm = document.createElement('span'), b = document.createElement('span');
+      a.className = 'g-name'; dot.className = 'live-dot'; dot.title = 'Game is running';
+      nm.textContent = g.name; a.appendChild(dot); a.appendChild(nm);
+      b.textContent = (g.status === 'full' ? 'full' : 'open') + (g.password ? ' · password' : '');
+      row.appendChild(a); row.appendChild(b); pub.appendChild(row);
+    });
+    var has = !!(list && list.length);
+    pub.hidden = !has; nog.hidden = has;
+  }
+  function loadGames() {
+    if (demo) { renderGames([{ name: 'Friday night 1v1', status: 'open' }, { name: '4 players, no rush', status: 'full', password: true }]); return; }
+    fetch(API + '/api/games').then(function (r) { return r.json(); }).then(renderGames).catch(function () { renderGames([]); });
+  }
+  loadGames();
+  setInterval(loadGames, 15000);
+
+  function ok(name) { form.hidden = true; done.hidden = false; who.textContent = 'Account created: ' + name; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('name').value.trim(), pw = document.getElementById('pw').value, pw2 = document.getElementById('pw2').value;
+    if (!/^[A-Za-z0-9_-]{3,24}$/.test(name)) { msg.textContent = 'Name: 3 to 24 letters, digits, _ or -.'; return; }
+    if (pw.length < 8 || pw.length > 64) { msg.textContent = 'Password: 8 to 64 characters.'; return; }
+    if (pw !== pw2) { msg.textContent = 'The two passwords do not match.'; return; }
+    msg.textContent = '';
+    if (demo) { ok(name); return; }
+    fetch(API + '/api/register', { method: 'POST', body: new URLSearchParams({ name: name, password: pw }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) ok(name); else msg.textContent = j.error || 'Could not create the account.'; })
+      .catch(function () { msg.textContent = 'The server is not reachable. Try again later.'; });
+  });
+  ['name', 'pw', 'pw2'].forEach(function (id) { document.getElementById(id).addEventListener('input', function () { msg.textContent = ''; }); });
+})();
+</script>
+</body>
+</html>
