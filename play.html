@@ -16,6 +16,7 @@
     .play-box label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--parchment-dim); }
     .play-box button.btn-gold { width: 100%; justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
     .play-msg { min-height: 1.4rem; margin-top: 0.8rem; font-size: 0.88rem; color: #e08a8a; text-align: center; }
+    .play-msg:not(:empty) { margin-top: 1rem; padding: 0.65rem 0.9rem; font-size: 0.95rem; font-weight: 600; background: rgba(224,138,138,0.12); border: 1px solid rgba(224,138,138,0.55); border-left-width: 4px; }
     .play-ok { text-align: center; }
     .play-ok b { color: var(--gold); font-size: 1.15rem; }
     .games { margin-top: 1.4rem; border: 1px solid rgba(201,168,76,0.2); }
@@ -28,6 +29,7 @@
     @keyframes livepulse { 0%, 100% { box-shadow: 0 0 5px 1px rgba(74,222,128,0.45); } 50% { box-shadow: 0 0 10px 4px rgba(74,222,128,0.8); } }
     @media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
     .demo-note { font-size: 0.78rem; color: var(--gold-dim); text-align: center; margin-top: 1rem; font-style: italic; }
+    .play-box .demo-note a { color: var(--gold); }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -59,17 +61,40 @@
         <input id="pw" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="password" maxlength="64" autocomplete="new-password">
         <label for="pw2">Repeat password</label>
         <input id="pw2" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="password" maxlength="64" autocomplete="new-password">
+        <div id="mailField" hidden>
+          <label for="email">E-mail</label>
+          <input id="email" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="email" maxlength="120" autocomplete="email" spellcheck="false">
+        </div>
         <button class="btn-gold" type="submit">Create account</button>
         <p class="play-msg" id="msg" role="alert"></p>
-        <p class="demo-note">3 to 24 letters, digits, _ or -. Password 8 to 64 characters. No e-mail is stored, so a lost password can't be reset.</p>
+        <p class="demo-note" id="regNote">3 to 24 letters, digits, _ or -. Password 8 to 64 characters. No e-mail is stored, so a lost password can't be reset.</p>
+        <p class="demo-note" id="forgotWrap" hidden><a href="#" id="forgotLink">Forgot your password?</a></p>
+      </form>
+
+      <form id="reqForm" novalidate hidden>
+        <label for="remail">E-mail</label>
+        <input id="remail" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="email" maxlength="120" autocomplete="email" spellcheck="false">
+        <button class="btn-gold" type="submit">Send reset link</button>
+        <p class="play-msg" id="rmsg" role="alert"></p>
+        <p class="demo-note">Use the e-mail address you registered with. <a href="#" id="backLink">Back</a></p>
+      </form>
+
+      <form id="resetForm" novalidate hidden>
+        <label for="npw">New password</label>
+        <input id="npw" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="password" maxlength="64" autocomplete="new-password">
+        <label for="npw2">Repeat new password</label>
+        <input id="npw2" class="code-input" style="font-size:1.1rem;letter-spacing:0.05em;text-transform:none;" type="password" maxlength="64" autocomplete="new-password">
+        <button class="btn-gold" type="submit">Set new password</button>
+        <p class="play-msg" id="nmsg" role="alert"></p>
+        <p class="demo-note">Password 8 to 64 characters.</p>
       </form>
 
       <div id="done" class="play-ok" hidden>
         <p><b id="who">Account created</b></p>
-        <p>Now start the game, open multiplayer, choose the Ambition lobby and sign in with this name and password.</p>
+        <p id="doneText">Now start the game, open multiplayer, choose the Ambition lobby and sign in with this name and password.</p>
       </div>
       <p class="demo-note" id="demo" hidden>Demo mode: no server connected, nothing is sent.</p>
-      <p class="demo-note" style="font-style:normal">Privacy: we store only your player name and a salted hash of your password. To connect you with other players the server processes your IP address and may keep it briefly in technical logs for troubleshooting. No e-mail address, no tracking, no ads.</p>
+      <p class="demo-note" id="privacy" style="font-style:normal">Privacy: we store only your player name and a salted hash of your password. To connect you with other players the server processes your IP address and may keep it briefly in technical logs for troubleshooting. No e-mail address, no tracking, no ads.</p>
     </div>
   </div>
 
@@ -98,11 +123,24 @@
 <script>
 (function () {
   var API = 'https://lobby.7k-ambition.com';
+  // E-mail password reset: keep false until the lobby server has the /api/reset endpoints. ?demo previews it.
+  var MAIL_RESET = false;
   var demo = new URLSearchParams(location.search).has('demo');   // ?demo shows sample data without contacting the server
   var form = document.getElementById('regForm'), msg = document.getElementById('msg'),
       done = document.getElementById('done'), who = document.getElementById('who'),
       pub = document.getElementById('pubgames'), nog = document.getElementById('nogames');
   if (demo) document.getElementById('demo').hidden = false;
+  var reqForm = document.getElementById('reqForm'), resetForm = document.getElementById('resetForm'),
+      doneText = document.getElementById('doneText'), mailOn = MAIL_RESET || demo, token = null;
+  var EMAIL_RE = /^[^@\s]{1,64}@[^@\s]{1,120}\.[^@\s]{2,}$/;
+
+  function show(which) {
+    form.hidden = which !== 'reg'; reqForm.hidden = which !== 'req';
+    resetForm.hidden = which !== 'reset'; done.hidden = which !== 'done';
+  }
+  function post(path, data) {
+    return fetch(API + path, { method: 'POST', body: new URLSearchParams(data) }).then(function (r) { return r.json(); });
+  }
 
   function renderGames(list) {
     pub.textContent = '';
@@ -145,7 +183,53 @@
   loadGames(); loadRecent();
   setInterval(function () { loadGames(); loadRecent(); }, 15000);
 
-  function ok(name) { form.hidden = true; done.hidden = false; who.textContent = 'Account created: ' + name; }
+  function ok(name) {
+    show('done'); who.textContent = 'Account created: ' + name;
+    doneText.textContent = 'Now start the game, open multiplayer, choose the Ambition lobby and sign in with this name and password.';
+  }
+
+  if (mailOn) {
+    document.getElementById('mailField').hidden = false;
+    document.getElementById('forgotWrap').hidden = false;
+    document.getElementById('regNote').textContent = '3 to 24 letters, digits, _ or -. Password 8 to 64 characters. An e-mail address is required. We only use it to send a password reset link.';
+    document.getElementById('privacy').textContent = 'Privacy: we store your player name and a salted hash of your password. We also store your e-mail address, only to send you a password reset link. These mails are sent through Scaleway (France, EU). To connect you with other players the server processes your IP address and may keep it briefly in technical logs for troubleshooting. No tracking, no ads.';
+    document.getElementById('forgotLink').addEventListener('click', function (e) { e.preventDefault(); show('req'); });
+    document.getElementById('backLink').addEventListener('click', function (e) { e.preventDefault(); show('reg'); });
+    // the reset link looks like /play#reset=TOKEN (a fragment is never sent to a server or written to logs)
+    var m = /^#reset=([A-Za-z0-9_-]{20,200})$/.exec(location.hash);
+    if (m) { token = m[1]; history.replaceState(null, '', location.pathname + location.search); show('reset'); }
+  }
+
+  reqForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var rmsg = document.getElementById('rmsg'), em = document.getElementById('remail').value.trim();
+    if (!EMAIL_RE.test(em) || em.length > 120) { rmsg.textContent = 'Please enter a valid e-mail address.'; return; }
+    rmsg.textContent = '';
+    function sent() {
+      show('done'); who.textContent = 'Check your inbox';
+      doneText.textContent = 'If an account with this e-mail address exists, we have sent a link to reset the password. The link works for a short time only. Please also look in your spam folder.';
+    }
+    if (demo) { sent(); return; }
+    post('/api/reset/request', { email: em })
+      .then(function (j) { if (j.ok) sent(); else rmsg.textContent = j.error || 'Could not send the link. Try again later.'; })
+      .catch(function () { rmsg.textContent = 'The server is not reachable. Try again later.'; });
+  });
+
+  resetForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nmsg = document.getElementById('nmsg'), a = document.getElementById('npw').value, b = document.getElementById('npw2').value;
+    if (a.length < 8 || a.length > 64) { nmsg.textContent = 'Password: 8 to 64 characters.'; return; }
+    if (a !== b) { nmsg.textContent = 'The two passwords do not match.'; return; }
+    nmsg.textContent = '';
+    function changed() {
+      show('done'); who.textContent = 'Password changed';
+      doneText.textContent = 'You can now sign in in the game with your player name and the new password.';
+    }
+    if (demo) { changed(); return; }
+    post('/api/reset/confirm', { token: token, password: a })
+      .then(function (j) { if (j.ok) changed(); else nmsg.textContent = j.error || 'This link is invalid or has expired. Please request a new one.'; })
+      .catch(function () { nmsg.textContent = 'The server is not reachable. Try again later.'; });
+  });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -153,14 +237,19 @@
     if (!/^[A-Za-z0-9_-]{3,24}$/.test(name)) { msg.textContent = 'Name: 3 to 24 letters, digits, _ or -.'; return; }
     if (pw.length < 8 || pw.length > 64) { msg.textContent = 'Password: 8 to 64 characters.'; return; }
     if (pw !== pw2) { msg.textContent = 'The two passwords do not match.'; return; }
+    var data = { name: name, password: pw };
+    if (mailOn) {
+      var em = document.getElementById('email').value.trim();
+      if (!EMAIL_RE.test(em) || em.length > 120) { msg.textContent = 'Please enter a valid e-mail address.'; return; }
+      data.email = em;
+    }
     msg.textContent = '';
     if (demo) { ok(name); return; }
-    fetch(API + '/api/register', { method: 'POST', body: new URLSearchParams({ name: name, password: pw }) })
-      .then(function (r) { return r.json(); })
+    post('/api/register', data)
       .then(function (j) { if (j.ok) ok(name); else msg.textContent = j.error || 'Could not create the account.'; })
       .catch(function () { msg.textContent = 'The server is not reachable. Try again later.'; });
   });
-  ['name', 'pw', 'pw2'].forEach(function (id) { document.getElementById(id).addEventListener('input', function () { msg.textContent = ''; }); });
+  ['name', 'pw', 'pw2', 'email'].forEach(function (id) { document.getElementById(id).addEventListener('input', function () { msg.textContent = ''; }); });
 })();
 </script>
 </body>
