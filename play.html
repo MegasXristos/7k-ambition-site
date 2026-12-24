@@ -124,7 +124,7 @@
 (function () {
   var API = 'https://lobby.7k-ambition.com';
   // E-mail password reset: keep false until the lobby server has the /api/reset endpoints. ?demo previews it.
-  var MAIL_RESET = false;
+  var MAIL_RESET = true;
   var demo = new URLSearchParams(location.search).has('demo');   // ?demo shows sample data without contacting the server
   var form = document.getElementById('regForm'), msg = document.getElementById('msg'),
       done = document.getElementById('done'), who = document.getElementById('who'),
