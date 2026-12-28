@@ -195,3 +195,13 @@ footer p { font-size: 0.85rem; color: var(--gold-dim); font-style: italic; max-w
 @keyframes introBar{to{transform:scaleX(1)}}
 body.intro-open{overflow:hidden}
 html.no-js #intro{display:none}
+.footer-contact {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color .2s ease;
+}
+.footer-contact:hover,
+.footer-contact:focus-visible {
+  color: #e6c25a;
+}
