@@ -205,3 +205,31 @@ html.no-js #intro{display:none}
 .footer-contact:focus-visible {
   color: #e6c25a;
 }
+
+.play-teaser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem 1.5rem;
+  border: 1px solid var(--gold-dim);
+  background: linear-gradient(135deg, rgba(201,168,76,0.10) 0%, rgba(201,168,76,0.03) 100%);
+  padding: 1rem 1.4rem;
+  margin-bottom: 1.5rem;
+  animation: play-pulse 2.8s ease-in-out infinite;
+}
+.play-teaser .play-label { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-dim); }
+.play-teaser .play-title { font-size: 1.3rem; font-weight: 400; color: var(--gold-light); margin: .1rem 0; }
+.play-teaser .play-text { margin: 0; font-size: .9rem; color: var(--parchment-dim); }
+.play-teaser .btn-gold { margin: 0; }
+
+@keyframes play-pulse {
+  0%, 100% {
+    border-color: var(--gold-dim);
+    box-shadow: 0 0 0 rgba(232, 201, 106, 0);
+  }
+  50% {
+    border-color: var(--gold-light);
+    box-shadow: 0 0 28px rgba(232, 201, 106, .6), inset 0 0 18px rgba(232, 201, 106, .12);
+  }
+}
