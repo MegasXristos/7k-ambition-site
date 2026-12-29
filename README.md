@@ -14,6 +14,7 @@ Project: https://sourceforge.net/projects/seven-kingdoms-ambition/
 | `news.html` | Release announcements |
 | `community.html` | Discord, forum, bug tracker, wiki, source |
 | `build.html` | Building from source |
+| `play.html` | Create a lobby account (talks to the lobby server API) |
 
 ## Technical notes
 
@@ -21,6 +22,7 @@ Project: https://sourceforge.net/projects/seven-kingdoms-ambition/
 - No third-party resources: system fonts, own CSS (`assets/style.css`) and own JS (`assets/site.js`), no external requests on page load.
 - Works without JavaScript (menu stays visible, content is not hidden).
 - Add screenshots as `images/*.jpg` (self-hosted) before linking them.
+- `play.html` needs JavaScript: it calls the lobby API at `https://lobby.7k-ambition.com` (`/api/register`, `/api/login`, `/api/games`, …) to register and log in. The server code is in a separate repository: https://github.com/MegasXristos/7k-ambition-lobby
 
 ## Automatic news
 
