@@ -10,13 +10,10 @@ document.addEventListener('DOMContentLoaded', function () {
       stars.forEach(function (s) {
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
         ctx.fillStyle = 'rgba(232,213,176,' + s.o + ')'; ctx.fill();
-        s.o += s.speed * 0.02 * (Math.random() > 0.5 ? 1 : -1);
-        s.o = Math.max(0.05, Math.min(0.8, s.o));
       });
-      requestAnimationFrame(drawStars);
     };
     resizeCanvas(); initStars(); drawStars();
-    window.addEventListener('resize', function () { resizeCanvas(); initStars(); });
+    window.addEventListener('resize', function () { resizeCanvas(); initStars(); drawStars(); });
   }
 
   var items = document.querySelectorAll('.reveal');
